@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RisePAI - Rise with Physics AI</title>
+<link rel="icon" type="image/png" href="RISE-logo.png">
+<style>
+  :root {
+    --sky: #4A9EFF;
+    --sky-light: #E8F4FF;
+    --sky-deep: #1E6FCC;
+    --text: #1A1A1A;
+    --text-soft: #555;
+    --bg: #FFFFFF;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    font-size: 14px;
+  }
+  header {
+    padding: 16px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #f0f0f0;
+  }
+  .logo img {
+    height: 46px;
+    width: auto;
+    display: block;
+  }
+  nav a {
+    margin-left: 20px;
+    color: var(--text-soft);
+    text-decoration: none;
+    font-size: 13px;
+  }
+  nav a:hover { color: var(--sky); }
+  .lang-toggle {
+    margin-left: 20px;
+    background: none;
+    border: 1px solid var(--sky);
+    color: var(--sky);
+    padding: 4px 12px;
+    border-radius: 16px;
+    cursor: pointer;
+    font-size: 13px;
+  }
+  .lang-toggle:hover { background: var(--sky); color: white; }
+
+  .hero {
+    padding: 80px 6% 60px;
+    text-align: center;
+    background: linear-gradient(180deg, #fff 0%, var(--sky-light) 100%);
+  }
+  .hero h1 {
+    font-size: 44px;
+    font-weight: 700;
+    letter-spacing: -0.8px;
+    margin-bottom: 10px;
+  }
+  .hero h1 span { color: var(--sky); }
+  .hero .sub {
+    font-size: 18px;
+    color: var(--text-soft);
+    margin-bottom: 6px;
+  }
+  .hero .tag {
+    display: inline-block;
+    background: var(--sky);
+    color: white;
+    padding: 3px 10px;
+    border-radius: 16px;
+    font-size: 12px;
+    margin-top: 14px;
+  }
+
+  section {
+    padding: 40px 6%;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  section h2 {
+    font-size: 26px;
+    margin-bottom: 14px;
+    text-align: center;
+    font-weight: 700;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin-top: 18px;
+  }
+  .card {
+    background: #fafafa;
+    padding: 16px 18px;
+    border-radius: 8px;
+    border: 1px solid #eee;
+  }
+  .card h3 {
+    color: var(--sky-deep);
+    margin-bottom: 4px;
+    font-size: 16px;
+    font-weight: 700;
+  }
+  .card p { color: var(--text-soft); font-size: 13px; }
+
+  .steps {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-top: 6px;
+  }
+  .step {
+    background: #fafafa;
+    padding: 16px 18px;
+    border-radius: 8px;
+    border-left: 3px solid var(--sky);
+  }
+  .step h3 {
+    color: var(--sky-deep);
+    font-size: 16px;
+    margin-bottom: 4px;
+    font-weight: 700;
+  }
+  .step p {
+    color: var(--text-soft);
+    font-size: 13px;
+  }
+
+  .tokenomics {
+    background: var(--sky-light);
+    border-radius: 10px;
+    padding: 22px 24px;
+    margin-top: 10px;
+  }
+  .tokenomics ul {
+    list-style: none;
+    font-size: 13.5px;
+    line-height: 1.75;
+  }
+  .tokenomics li strong { color: var(--sky-deep); }
+
+  .cta {
+    text-align: center;
+    padding: 40px 6%;
+    background: var(--sky);
+    color: white;
+  }
+  .cta h2 { font-size: 28px; margin-bottom: 8px; font-weight: 700; }
+  .cta p { font-size: 14px; opacity: 0.95; }
+
+  footer {
+    text-align: center;
+    padding: 24px;
+    color: #999;
+    font-size: 12px;
+    border-top: 1px solid #f0f0f0;
+  }
+  @media (max-width: 680px) {
+    .steps { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 36px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <img src="RISE-logo.jpg" alt="RISE">
+  </div>
+  <div style="display:flex; align-items:center;">
+    <nav>
+      <a href="#about" data-zh="关于" data-en="About">关于</a>
+      <a href="#how" data-zh="逻辑" data-en="Logic">逻辑</a>
+      <a href="#token" data-zh="代币" data-en="Token">代币</a>
+      <a href="#price" data-zh="募资" data-en="Funding">募资</a>
+    </nav>
+    <button class="lang-toggle" onclick="toggleLang()">中 / EN</button>
+  </div>
+</header>
+
+<section class="hero">
+  <h1>Rise<span>PAI</span></h1>
+  <div class="sub">Rise with Physics AI.</div>
+  <div class="tag" data-zh="物理AI · 区块链 · 加密货币" data-en="Physics AI · Blockchain · Cryptocurrency">物理AI · 区块链 · 加密货币</div>
+</section>
+
+<section id="about">
+  <h2 data-zh="关于 RISE" data-en="About RISE">关于 RISE</h2>
+  <p style="text-align:center; max-width:560px; margin:0 auto; color:var(--text-soft); font-size:13.5px;">
+    <span data-zh="RISE（东山再起）是一枚面向大众的意念meme币。" data-en="RISE is an intention meme coin aimed at the general public.">RISE（东山再起）是一枚面向大众的意念meme币。</span><br>
+    <span data-zh="它直击当下许多人陷入困境时的内心力量——重新站起来。" data-en="It speaks directly to the inner strength of people facing difficulties — the will to rise again.">它直击当下许多人陷入困境时的内心力量——重新站起来。</span><br>
+    <span data-zh="同时融入自主物理AI叙事，用加密货币打通经济流通。" data-en="It integrates the narrative of autonomous Physical AI and uses cryptocurrency for economic circulation.">同时融入自主物理AI叙事，用加密货币打通经济流通。</span>
+  </p>
+</section>
+
+<section id="how">
+  <h2 data-zh="核心逻辑" data-en="Core Logic">核心逻辑</h2>
+  <div class="grid">
+    <div class="card">
+      <h3 data-zh="物理AI上链" data-en="Physical AI On-Chain">物理AI上链</h3>
+      <p data-zh="物理AI相关数据与项目放到区块链上确权，形成可信记录。" data-en="Physical AI related data and projects are recorded on-chain for ownership and credibility.">物理AI相关数据与项目放到区块链上确权，形成可信记录。</p>
+    </div>
+    <div class="card">
+      <h3 data-zh="加密货币流通" data-en="Crypto Circulation">加密货币流通</h3>
+      <p data-zh="通过 RISE 代币实现价值映射与经济流通，连接项目与市场。" data-en="RISE token enables value mapping and economic circulation, connecting projects with the market.">通过 RISE 代币实现价值映射与经济流通，连接项目与市场。</p>
+    </div>
+    <div class="card">
+      <h3 data-zh="OPC项目基地" data-en="OPC Project Base">OPC项目基地</h3>
+      <p data-zh="长期目标：打造物理AI小项目代币化发行与公开交易的基地。" data-en="Long-term goal: Build a base for tokenized issuance and public trading of small Physical AI projects.">长期目标：打造物理AI小项目代币化发行与公开交易的基地。</p>
+    </div>
+  </div>
+</section>
+
+<section id="steps">
+  <h2 data-zh="两步路径" data-en="Two-Step Path">两步路径</h2>
+  <div class="steps">
+    <div class="step">
+      <h3 data-zh="第一步 · 意念meme币" data-en="Step 1 · Intention Meme Coin">第一步 · 意念meme币</h3>
+      <p data-zh="先行发行 RISE 代币，承载“东山再起”情绪与物理AI叙事，完成早期流动性与共识。" data-en="Launch the RISE token first, carrying the “Rise Again” sentiment and Physical AI narrative to achieve early liquidity and consensus.">先行发行 RISE 代币，承载“东山再起”情绪与物理AI叙事，完成早期流动性与共识。</p>
+    </div>
+    <div class="step">
+      <h3 data-zh="第二步 · RISE链" data-en="Step 2 · RISE Chain">第二步 · RISE链</h3>
+      <p data-zh="在代币基础上，开发面向物理AI需求的 RISE 链，打造小项目代币化发行与交易基地。" data-en="Build a RISE chain tailored for Physical AI needs, creating a base for tokenized issuance and trading of small projects.">在代币基础上，开发面向物理AI需求的 RISE 链，打造小项目代币化发行与交易基地。</p>
+    </div>
+  </div>
+</section>
+
+<section id="token">
+  <h2 data-zh="代币信息" data-en="Token Info">代币信息</h2>
+  <div class="tokenomics">
+    <ul>
+      <li><strong data-zh="名称" data-en="Name">名称</strong>：RISE（东山再起） / RisePAI</li>
+      <li><strong data-zh="总量" data-en="Total Supply">总量</strong>：21,000,000（<span data-zh="永久固定，不设增发" data-en="permanently fixed, no mint">永久固定，不设增发</span>）</li>
+      <li><strong data-zh="合约地址" data-en="Contract">合约地址</strong>：<span data-zh="代币即将发行" data-en="Token launching soon">代币即将发行</span></li>
+      <li><strong data-zh="分配" data-en="Allocation">分配</strong>：<span data-zh="创始人各 25%（525万） · 发展金库 50%（1050万）" data-en="Founders 25% each (5.25M) · Treasury 50% (10.5M)">创始人各 25%（525万） · 发展金库 50%（1050万）</span></li>
+      <li><strong data-zh="发行链" data-en="Chains">发行链</strong>：<span data-zh="BNB Chain + Solana（初期重点） · 以太坊（中后期）" data-en="BNB Chain + Solana (early focus) · Ethereum (mid-to-late)">BNB Chain + Solana（初期重点） · 以太坊（中后期）</span></li>
+      <li><strong data-zh="运营截止" data-en="Operation End">运营截止</strong>：<span data-zh="2031年12月31日，之后由市场自由沉浮" data-en="Dec 31, 2031, then fully market-driven">2031年12月31日，之后由市场自由沉浮</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="price">
+  <h2 data-zh="募资与价格" data-en="Funding & Pricing">募资与价格</h2>
+  <div class="tokenomics">
+    <ul>
+      <li><strong data-zh="公开交易前募资价格" data-en="Pre-public Fundraising Price">公开交易前募资价格</strong>：100万 RISE @ 0.1 USDT · 100万 @ 0.2 USDT · 100万 @ 0.3 USDT</li>
+      <li><strong data-zh="公开交易价格推演" data-en="Public Price Projection">公开交易价格推演</strong>：1 USDT → 5 USDT → 10 USDT</li>
+      <li><strong data-zh="募资地址" data-en="Fundraising Address">募资地址</strong>：<span data-zh="待公布" data-en="To be announced">待公布</span></li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2 data-zh="创始人" data-en="Founders">创始人</h2>
+  <div class="grid" style="margin-top:10px;">
+    <div class="card" style="text-align:center;">
+      <h3>阳明老君</h3>
+      <p data-zh="设计与研发" data-en="Design & R&D">设计与研发</p>
+    </div>
+    <div class="card" style="text-align:center;">
+      <h3 data-zh="待公布" data-en="To be announced">待公布</h3>
+      <p data-zh="市场与运营" data-en="Marketing & Operations">市场与运营</p>
+    </div>
+  </div>
+  <div class="tokenomics" style="margin-top:16px;">
+    <ul>
+      <li><strong data-zh="创始人出售限制" data-en="Founder Sale Limits">创始人出售限制</strong>：<span data-zh="币价 1 USDT 以上限卖 168万 RISE；5 USDT 以上限卖 168万；10 USDT 以上限卖 168万。21万 RISE 作为底仓永久保留。" data-en="Sell limit of 1.68M RISE above 1 USDT; 1.68M above 5 USDT; 1.68M above 10 USDT. 210,000 RISE held permanently as reserve.">币价 1 USDT 以上限卖 168万 RISE；5 USDT 以上限卖 168万；10 USDT 以上限卖 168万。21万 RISE 作为底仓永久保留。</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="vision">
+  <h2 data-zh="为什么现在" data-en="Why Now">为什么现在</h2>
+  <p style="text-align:center; max-width:580px; margin:0 auto; color:var(--text-soft); font-size:13.5px;">
+    <span data-zh="2025–2029 是物理AI投入的窗口期。" data-en="2025–2029 is the window for Physical AI investment.">2025–2029 是物理AI投入的窗口期。</span><br>
+    <span data-zh="深圳是最具活力的城市，小项目最多、最敢想敢干。" data-en="Shenzhen is the most vibrant city, with the most small projects and the boldest entrepreneurs.">深圳是最具活力的城市，小项目最多、最敢想敢干。</span><br>
+    <span data-zh="从这里启航，先做代币，再逐步构建面向物理AI的发行平台。" data-en="Starting from here: launch the token first, then gradually build a Physical AI issuance platform.">从这里启航，先做代币，再逐步构建面向物理AI的发行平台。</span>
+  </p>
+</section>
+
+<section>
+  <h2 data-zh="联系方式" data-en="Contact">联系方式</h2>
+  <p style="text-align:center; color:var(--text-soft); font-size:13.5px; line-height:1.7;">
+    QQ群：1030096151<br>
+    微信：LaoJun2088<br>
+    X：@yangminglaojun<br>
+    Telegram：<a href="https://t.me/RisePAI" target="_blank" rel="noopener noreferrer">https://t.me/RisePAI</a>
+  </p>
+</section>
+
+<section class="cta">
+  <h2 data-zh="寻找同路人" data-en="Looking for Partners">寻找同路人</h2>
+  <p data-zh="市场合伙人 · 看好物理AI的投入者 · 认可理念的朋友" data-en="Market partners · Investors bullish on Physical AI · Friends who share the vision">市场合伙人 · 看好物理AI的投入者 · 认可理念的朋友</p>
+  <p style="margin-top:10px; font-size:13px;">risepai.com</p>
+</section>
+
+<footer>
+  RisePAI - Rise with Physics AI. &nbsp;|&nbsp; <span data-zh="意念meme币 · 项目方运营至2031" data-en="Intention meme coin · Project team operates until 2031">意念meme币 · 项目方运营至2031</span>
+</footer>
+
+<script>
+let currentLang = localStorage.getItem('lang') || 'zh';
+
+function setLang(lang) {
+  currentLang = lang;
+  localStorage.setItem('lang', lang);
+  document.querySelectorAll('[data-zh]').forEach(el => {
+    el.textContent = el.getAttribute('data-' + lang);
+  });
+  document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+  document.querySelector('.lang-toggle').textContent = lang === 'zh' ? '中 / EN' : 'EN / 中';
+}
+
+function toggleLang() {
+  setLang(currentLang === 'zh' ? 'en' : 'zh');
+}
+
+setLang(currentLang);
+</script>
+</body>
+</html>
