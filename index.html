@@ -139,6 +139,8 @@
     border-radius: 10px;
     padding: 22px 24px;
     margin-top: 10px;
+    overflow-wrap: anywhere;
+    word-break: break-word;
   }
   .tokenomics ul {
     list-style: none;
@@ -147,10 +149,17 @@
   }
   .tokenomics li strong { color: var(--sky-deep); }
 
+  code {
+    word-break: break-all;
+    overflow-wrap: anywhere;
+    font-size: 12.5px;
+    line-height: 1.5;
+  }
+
   .address-block {
-    margin: 10px 0 14px;
-    line-height: 1.65;
-    font-size: 13.2px;
+    margin: 8px 0 12px;
+    line-height: 1.6;
+    font-size: 13px;
   }
   .address-block strong {
     color: var(--sky-deep);
@@ -186,6 +195,12 @@
   @media (max-width: 680px) {
     .steps { grid-template-columns: 1fr; }
     .hero h1 { font-size: 36px; }
+    .tokenomics {
+      padding: 18px 16px;
+    }
+    code {
+      font-size: 12px;
+    }
   }
 </style>
 </head>
@@ -261,7 +276,7 @@
       <li><strong data-zh="总量" data-en="Total Supply">总量</strong>：21,000,000（<span data-zh="永久固定，不设增发" data-en="permanently fixed, no mint">永久固定，不设增发</span>）</li>
       <li>
         <strong data-zh="合约地址（三链同步发行）" data-en="Contract Addresses">合约地址（三链同步发行）</strong>：
-        <div style="margin-top:6px; line-height:1.75; font-size:13px;">
+        <div style="margin-top:6px; line-height:1.7; font-size:13px;">
           BSC：<code>0x084755DcDb2B4CB3213F1bCD422F35bF07FB9539</code><br>
           Solana：<code>BpZkBenScFwoyozE6uYLUVShLF7WqfXZ8wnfCFZQ1Sb6</code><br>
           Ethereum：<code>0x4d40e563236110bb607b6fc79155276312689f60</code>
