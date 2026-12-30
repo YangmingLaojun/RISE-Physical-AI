@@ -143,9 +143,29 @@
   .tokenomics ul {
     list-style: none;
     font-size: 13.5px;
-    line-height: 1.75;
+    line-height: 1.7;
   }
   .tokenomics li strong { color: var(--sky-deep); }
+
+  .address-block {
+    margin: 10px 0 14px;
+    line-height: 1.65;
+    font-size: 13.2px;
+  }
+  .address-block strong {
+    color: var(--sky-deep);
+    display: block;
+    margin-bottom: 2px;
+  }
+  .notes {
+    margin-top: 6px;
+    font-size: 13px;
+    color: #555;
+    line-height: 1.65;
+  }
+  .notes div {
+    margin: 2px 0;
+  }
 
   .cta {
     text-align: center;
@@ -241,7 +261,7 @@
       <li><strong data-zh="总量" data-en="Total Supply">总量</strong>：21,000,000（<span data-zh="永久固定，不设增发" data-en="permanently fixed, no mint">永久固定，不设增发</span>）</li>
       <li>
         <strong data-zh="合约地址（三链同步发行）" data-en="Contract Addresses">合约地址（三链同步发行）</strong>：
-        <div style="margin-top:6px; line-height:1.8; font-size:13px;">
+        <div style="margin-top:6px; line-height:1.75; font-size:13px;">
           BSC：<code>0x084755DcDb2B4CB3213F1bCD422F35bF07FB9539</code><br>
           Solana：<code>BpZkBenScFwoyozE6uYLUVShLF7WqfXZ8wnfCFZQ1Sb6</code><br>
           Ethereum：<code>0x4d40e563236110bb607b6fc79155276312689f60</code>
@@ -261,23 +281,27 @@
       <li><strong data-zh="价格推演" data-en="Price Projection">价格推演</strong>：1 USDT → 5 USDT → 10 USDT</li>
       <li>
         <strong data-zh="募资地址" data-en="Fundraising Addresses">募资地址</strong>：
-        <div style="margin-top:8px; line-height:1.85; font-size:13px;">
-          <strong>EVM（BSC / Ethereum）</strong><br>
+        <div class="address-block">
+          <strong>EVM（BSC / Ethereum）</strong>
           接受：USDT / USDC（BEP-20 / ERC-20）、BNB、ETH<br>
-          地址：<code>0x8e8A8A286a777505462610D9dF8D8E053bB5f6c8</code><br><br>
-          <strong>Solana</strong><br>
+          地址：<code>0x8e8A8A286a777505462610D9dF8D8E053bB5f6c8</code>
+        </div>
+        <div class="address-block">
+          <strong>Solana</strong>
           接受：USDT / USDC、SOL<br>
-          地址：<code>FWtB9Qi68AeSQfovGLQAzqJtvw7WghrHUQw6i3HxQHfJ</code><br><br>
-          <strong>BTC（Bitcoin 主网）</strong><br>
+          地址：<code>FWtB9Qi68AeSQfovGLQAzqJtvw7WghrHUQw6i3HxQHfJ</code>
+        </div>
+        <div class="address-block">
+          <strong>BTC（Bitcoin 主网）</strong>
           地址：<code>bc1q5zx2hz4s45e2s0k4feuhzuj5y4ys4kpdxjd3qy</code>
         </div>
       </li>
       <li><strong data-zh="派发时间" data-en="Distribution Date">派发时间</strong>：2027.1.20</li>
       <li>
         <strong data-zh="注意事项" data-en="Notes">注意事项</strong>：
-        <div style="margin-top:4px; font-size:13px; color:#555;">
-          • 请确认网络后再转账，避免打错链。<br>
-          • 稳定币按 1:1 计算，原生币按到账时市价折算。
+        <div class="notes">
+          <div>• 请确认网络后再转账，避免打错链。</div>
+          <div>• 稳定币按 1:1 计算，原生币按到账时市价折算。</div>
         </div>
       </li>
     </ul>
